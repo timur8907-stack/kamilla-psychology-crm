@@ -1,0 +1,27 @@
+{
+  "name": "psychology-crm-root",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=@psychology-crm/backend\" \"npm run dev --workspace=@psychology-crm/frontend\"",
+    "build": "npm run build --workspaces",
+    "start": "cross-env NODE_ENV=production node apps/backend/dist/server.cjs",
+    "backend:dev": "npm run dev --workspace=@psychology-crm/backend",
+    "backend:start": "cross-env NODE_ENV=production node apps/backend/dist/server.cjs",
+    "lint": "npm run lint --workspaces",
+    "install:all": "npm install",
+    "db:generate": "npm run generate --workspace=@psychology-crm/db",
+    "db:push": "npm run push --workspace=@psychology-crm/db",
+    "db:migrate": "npm run migrate --workspace=@psychology-crm/db"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.8",
+    "zod": "^4.4.3"
+  }
+}

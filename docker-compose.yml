@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SQL_ADMIN_USER:-crm_admin}
+      POSTGRES_PASSWORD: ${SQL_ADMIN_PASSWORD:-super_secure_password_123}
+      POSTGRES_DB: ${SQL_DB_NAME:-psychology_crm}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SQL_ADMIN_USER:-crm_admin} -d ${SQL_DB_NAME:-psychology_crm}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "80:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - SQL_HOST=postgres
+      - SQL_ADMIN_USER=${SQL_ADMIN_USER:-crm_admin}
+      - SQL_ADMIN_PASSWORD=${SQL_ADMIN_PASSWORD:-super_secure_password_123}
+      - SQL_DB_NAME=${SQL_DB_NAME:-psychology_crm}
+      - JWT_SECRET=${JWT_SECRET:-generate_a_random_jwt_secret_here}
+      - ADMIN_PASSWORD_HASH=${ADMIN_PASSWORD_HASH}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost}
+      # Add your telegram, prodamus and SMTP keys here (or in a .env file)
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - PRODAMUS_SECRET_KEY=${PRODAMUS_SECRET_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
