@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300..700&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  
+  --color-primary: rgb(var(--primary));
+  --color-primary-foreground: rgb(var(--primary-foreground));
+  
+  --color-secondary: rgb(var(--secondary));
+  --color-secondary-foreground: rgb(var(--secondary-foreground));
+  
+  --color-success: rgb(var(--success));
+  --color-warning: rgb(var(--warning));
+  --color-destructive: rgb(var(--destructive));
+  
+  --color-muted: rgb(var(--muted));
+  --color-border: rgb(var(--border));
+}
+
+@layer base {
+  :root {
+    /* Цветовая палитра Stone (Светлая тема) */
+    --background: 250 250 249; /* stone-50 */
+    --foreground: 28 25 23;    /* stone-900 */
+    
+    /* Акцентная палитра Rose */
+    --primary: 136 19 55;      /* rose-900 */
+    --primary-foreground: 255 255 255;
+    
+    /* Второстепенные цвета */
+    --secondary: 245 245 244;  /* stone-100 */
+    --secondary-foreground: 68 64 60; /* stone-700 */
+    
+    /* Системные статусы */
+    --success: 16 185 129;     /* emerald-500 */
+    --warning: 245 158 11;     /* amber-500 */
+    --destructive: 225 29 72;  /* rose-600 */
+    
+    --muted: 120 113 108;      /* stone-500 */
+    --border: 231 229 228;     /* stone-200 */
+  }
+  
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.025em;
+  }
+
+  /* Более мягкий и премиальный скроллбар */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--muted) / 0.3);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--muted) / 0.5);
+    background-clip: padding-box;
+  }
+}
+
+@layer utilities {
+  .premium-card {
+    @apply bg-white rounded-3xl border border-stone-100/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300;
+  }
+  .premium-shadow {
+    box-shadow: 0 4px 24px -4px rgb(0 0 0 / 0.08), 0 2px 8px -2px rgb(0 0 0 / 0.04);
+  }
+}
