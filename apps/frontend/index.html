@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function() {
+        try {
+          var savedTheme = localStorage.getItem('app-theme');
+          var isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Камилла Мевлютова — Клинический психолог и психотерапевт</title>
+    <meta name="description" content="Камилла Мевлютова — клинический психолог, работающий в доказательных подходах (КПТ, ACT, схема-терапия). Индивидуальные онлайн-консультации и психотерапия." />
+    <meta property="og:title" content="Камилла Мевлютова — Клинический психолог и психотерапевт" />
+    <meta property="og:description" content="Камилла Мевлютова — клинический психолог, работающий в доказательных подходах. Индивидуальные онлайн-консультации и психотерапия." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
