@@ -1,0 +1,25 @@
+{
+  "name": "@psychology-crm/db",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "generate": "drizzle-kit generate",
+    "migrate": "drizzle-kit migrate",
+    "push": "drizzle-kit push",
+    "build": "echo 'no build'",
+    "lint": "echo 'no lint'"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.15",
+    "drizzle-orm": "^0.45.2",
+    "pg": "^8.11.3",
+    "react-is": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/multer": "^2.2.0",
+    "@types/pg": "^8.11.0",
+    "drizzle-kit": "^0.31.10"
+  },
+  "type": "module"
+}
