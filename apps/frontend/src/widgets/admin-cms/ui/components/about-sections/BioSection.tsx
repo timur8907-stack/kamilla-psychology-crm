@@ -30,26 +30,25 @@ export const BioSection: React.FC<BioSectionProps> = ({ formData, updateProfileI
         />
       </div>
 
-      {/* Full Bio */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
+      {/* Biography Text */}
+      <div>
+        <div className="flex items-center justify-between mb-1.5">
           <label className="flex items-center gap-1.5 text-sm font-medium text-foreground">
             <FileText size={16} className="text-primary" />
             Полная биография
           </label>
-          <span className="text-xs text-muted-foreground">
-            {charCount} символов • {wordCount} слов
+          <span className="text-[11px] text-stone-400 font-mono">
+            {wordCount} слов · {charCount} симв.
           </span>
         </div>
         <textarea
           value={fullBio}
           onChange={(e) => updateBio(e.target.value)}
-          rows={10}
-          placeholder="Расскажите о своем профессиональном пути, клиническом подходе, ценностях в работе и образовании..."
-          className="w-full px-4 py-3 text-sm rounded-xl border border-border bg-stone-50 focus:bg-white focus:outline-none focus:border-primary leading-relaxed transition-colors resize-y min-h-[180px]"
+          placeholder="Расскажите о своем профессиональном пути, подходах и ценностях..."
+          className="w-full px-4 py-3 text-sm rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white focus:outline-none focus:border-primary transition-all min-h-[200px] resize-y leading-relaxed"
         />
-        <p className="text-xs text-muted-foreground">
-          Текст форматируется с сохранением ваших переносов строк и абзацев на публичной витрине сайта.
+        <p className="text-[11px] text-stone-400 mt-1.5">
+          Рекомендуемый объем: 150–250 слов. Текст отображается на странице «Обо мне» под фотографией.
         </p>
       </div>
     </div>
